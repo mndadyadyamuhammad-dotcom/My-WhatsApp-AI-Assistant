@@ -219,6 +219,12 @@ describe('WhatsApp webhook', () => {
   });
 
   it('echoes the challenge with the configured token', async () => {
+    const saved = await api('/api/settings/integrations/whatsapp', {
+      method: 'PUT',
+      body: { verifyToken: VERIFY_TOKEN },
+    });
+    assert.equal(saved.status, 200, saved.text);
+
     const result = await api(`/webhook?hub.mode=subscribe&hub.verify_token=${VERIFY_TOKEN}&hub.challenge=98765`, { auth: false });
     assert.equal(result.status, 200);
     assert.equal(result.text, '98765');
