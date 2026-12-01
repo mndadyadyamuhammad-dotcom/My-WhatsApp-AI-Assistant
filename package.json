@@ -1,0 +1,28 @@
+{
+  "name": "abumusa-ai-whatsapp-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ABUMUSA AI — intelligent WhatsApp assistant with Gemini AI, Meta WhatsApp Cloud API and a secure admin dashboard.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "node --watch server/index.js",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "test": "node --test --test-concurrency=1 tests/"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "express": "^4.21.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.7"
+  }
+}
