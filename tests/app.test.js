@@ -1,6 +1,6 @@
 import { after, before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { createHMAC } from 'node:crypto';
+import { createHmac } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -11,7 +11,7 @@ const VERIFY_TOKEN = 'verify-token-for-tests';
 const OWNER_EMAIL = 'owner@abumusa.test';
 const OWNER_PASSWORD = 'OwnerPassw0rd!2024';
 
-const dataDir = fs.mkdtempdirSync(path.join(os.tmpdir(), 'abumusa-test-'));
+const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'abumusa-test-'));
 
 process.env.NODE_ENV = 'test';
 process.env.DATA_DIR = dataDir;
@@ -24,7 +24,7 @@ process.env.WHATSAPP_APP_SECRET = APP_SECRET;
 process.env.WHATSAPP_PHONE_NUMBER_ID = '111222333';
 process.env.GEMINI_API_KEY = '';
 delete process.env.SUPABASE_URL;
-delete process.env.DATABSE_URL;
+delete process.env.DATABASE_URL;
 
 let server;
 let baseUrl;
@@ -34,7 +34,7 @@ const CSRF = { 'x-appjet-csrf': '1' };
 
 function signed(body) {
   const raw = JSON.stringify(body);
-  const signature = createHMAC('sha256', APP_SECRET).update(raw).digest('hex');
+  const signature = createHmac('sha256', APP_SECRET).update(raw).digest('hex');
   return { raw, signature: `sha256=${signature}` };
 }
 
@@ -190,7 +190,7 @@ describe('contacts', () => {
     assert.equal(result.payload.contacts.length, 1);
   });
 
-  it('updats and reads a contact', async () => {
+  it('updates and reads a contact', async () => {
     const result = await api(`/api/contacts/${created.id}`, { method: 'PUT', body: { company: 'Bello Group', status: 'restricted' } });
     assert.equal(result.status, 200);
     assert.equal(result.payload.contact.company, 'Bello Group');
@@ -203,7 +203,7 @@ describe('contacts', () => {
 });
 
 describe('AI assistant', () => {
-  it('reports missing Gemmini instead of faking a reply', async () => {
+  it('reports missing Gemini instead of faking a reply', async () => {
     const result = await api('/api/chat', { method: 'POST', body: { message: 'Hello' } });
     assert.equal(result.status, 503);
     assert.equal(result.payload.error.code, 'gemini_not_configured');
@@ -284,7 +284,7 @@ describe('automation controls', () => {
     assert.equal(resumed.payload.automation.emergencyStop, false);
   });
 
-  it('reccords administrative actions in the audit log', async () => {
+  it('records administrative actions in the audit log', async () => {
     const result = await api('/api/activity?limit=50');
     assert.equal(result.status, 200);
     const actions = result.payload.activity.map((entry) => entry.action);
