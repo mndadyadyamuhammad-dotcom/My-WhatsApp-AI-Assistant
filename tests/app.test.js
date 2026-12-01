@@ -140,8 +140,9 @@ describe('dashboard and settings', () => {
     const result = await api('/api/dashboard');
     assert.equal(result.status, 200);
     assert.ok(result.payload.stats && typeof result.payload.stats.contacts === 'number');
-    assert.ok(Array.isArray(result.payload.stats.recentActivity));
-    assert.equal(result.payload.stats.emergencyStop, false);
+    assert.ok(Array.isArray(result.payload.recentActivity));
+    assert.equal(result.payload.assistant.emergencyStop, false);
+    assert.equal(result.payload.storage.kind, 'local');
   });
 
   it('exposes storage state without lying about Supabase', async () => {
