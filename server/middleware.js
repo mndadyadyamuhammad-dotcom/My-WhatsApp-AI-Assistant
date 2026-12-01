@@ -108,6 +108,10 @@ export function requireRole(...roles) {
  */
 export function csrfProtection(req, _res, next) {
   if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
+  // The Meta Cloud API webhook is a server-to-server callback that cannot send
+  // browser CSRF headers; it is authenticated by X-Hub-Signature-256 instead.
+  const pathname = String(req.originalUrl || req.url || '').split('?')[0];
+  if (pathname === '/webhook') return next();
   const origin = req.headers.origin;
   if (origin) {
     try {
